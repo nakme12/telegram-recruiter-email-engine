@@ -72,13 +72,28 @@ const jsBlock = `4️⃣ JavaScript / Node.js Developer
 const parsedJs = parseBlock(jsBlock, 'ch', null, 'url');
 assert('JavaScript / Node.js is ELIGIBLE_0_TO_2_YOE', parsedJs.category === 'ELIGIBLE_0_TO_2_YOE');
 
-const seniorBlock = `5️⃣ Senior Full Stack Developer
+const seniorBlockWithExpMatch = `5️⃣ Senior Full Stack Developer
 🏢 Company: NextGen
 📍 Remote
 💼 Experience: 1–3 Years
 📧 Email: talent@nextgen.com`;
-const parsedSenior = parseBlock(seniorBlock, 'ch', null, 'url');
-assert('Senior title is disqualified to SENIOR_6_PLUS_YOE', parsedSenior.category === 'SENIOR_6_PLUS_YOE');
+const parsedSeniorMatch = parseBlock(seniorBlockWithExpMatch, 'ch', null, 'url');
+assert('Senior title with matching 1-3 YOE is ALLOWED (ELIGIBLE_0_TO_2_YOE)', parsedSeniorMatch.category === 'ELIGIBLE_0_TO_2_YOE');
+
+const seniorBlockNoExp = `5️⃣ Senior Full Stack Developer
+🏢 Company: NextGen
+📍 Remote
+📧 Email: talent@nextgen.com`;
+const parsedSeniorNoExp = parseBlock(seniorBlockNoExp, 'ch', null, 'url');
+assert('Senior title with unspecified experience is disqualified to SENIOR_6_PLUS_YOE', parsedSeniorNoExp.category === 'SENIOR_6_PLUS_YOE');
+
+const unpaidInternBlock = `5️⃣ MERN Stack Intern
+🏢 Company: FreeStartup
+📍 Remote
+💰 Stipend: Unpaid
+📧 Email: intern@freestartup.com`;
+const parsedUnpaidIntern = parseBlock(unpaidInternBlock, 'ch', null, 'url');
+assert('Unpaid Intern title is disqualified to NON_DEV_OR_IRRELEVANT', parsedUnpaidIntern.category === 'NON_DEV_OR_IRRELEVANT');
 
 const flutterBlock = `6️⃣ Flutter App Developer
 🏢 Company: AppStudio
