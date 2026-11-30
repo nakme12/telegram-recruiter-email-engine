@@ -7,6 +7,7 @@
 
 ## 1. Candidate Profile & Target Roles
 * **Candidate:** Pratik Patidar (Indore, Madhya Pradesh)
+* **Candidate Status:** Immediate Joiner | Open to Relocate | 0–15 Days Notice
 * **Experience Tier:** 0–2 YOE (Fresher, Associate, Junior, SDE-1)
 * **Core Tech Stack:** React.js, Next.js, TypeScript, JavaScript, Node.js, Express, Tailwind CSS, Redux, Frontend-heavy Full Stack.
 * **Location Priority:** Pan-India (All India / Any Location in India / Remote, Indore top priority for local match).
@@ -55,6 +56,23 @@
 
 ---
 
-## 7. Permanence
+## 7. Mandatory 15-Day Recruiter Cooldown Verification (Rule 15D)
+* **Zero Duplicate Harassment:** Before any recruiter email is queued or dispatched, applied email history MUST be queried.
+* If an email was sent to that recipient within the last 15 days (`Date.now() - sentTime <= 15 * 86400 * 1000`), the lead **MUST BE SKIPPED IMMEDIATELY**.
+
+---
+
+## 8. Single Source of Truth: Canonical Email Templates
+* All outreach MUST strictly use the three canonical developer bodies with immediate joiner & open to relocate status:
+  - **MERN Roles:**
+    > *"Hi {{Company}} Team,\n\nSaw your opening for {{Role}} and wanted to reach out.\n\nI'm a MERN Stack Developer with around 2 years of experience, mainly working with React.js, Next.js, Node.js, Express.js, NestJS, MongoDB, TypeScript, and REST APIs, along with hands-on experience in LLM integrations and AI agent workflows (MCP, tool calling, and RAG). I focus on building scalable full-stack architectures and production-grade applications.\n\nI'm based in Indore, open to relocate, and an immediate joiner. I would be glad to discuss the opportunity further.\n\nI've attached my updated resume for your review.\n\nLinkedIn: https://www.linkedin.com/in/pratik-patidar\nPortfolio: https://pratik-portfolio-nine-orcin.vercel.app\n\nThanks & Regards,\nPratik Patidar\npratikpatidar7990@gmail.com\n+91 82696 47990"*
+  - **Frontend / React Roles:**
+    > *"Hi {{Company}} Team,\n\nSaw your opening for {{Role}} and wanted to reach out.\n\nI'm a Frontend Developer with around 2 years of experience, mainly working with React.js, Next.js, TypeScript, Redux Toolkit, Tailwind CSS, and REST APIs, along with hands-on experience integrating AI features and interactive web interfaces. I focus on building responsive, high-performance, and pixel-perfect applications.\n\nI'm based in Indore, open to relocate, and an immediate joiner. I would be glad to discuss the opportunity further.\n\nI've attached my updated resume for your review.\n\nLinkedIn: https://www.linkedin.com/in/pratik-patidar\nPortfolio: https://pratik-portfolio-nine-orcin.vercel.app\n\nThanks & Regards,\nPratik Patidar\npratikpatidar7990@gmail.com\n+91 82696 47990"*
+  - **Full Stack / Node.js Roles:**
+    > *"Hi {{Company}} Team,\n\nSaw your opening for {{Role}} and wanted to reach out.\n\nI'm a Full Stack Developer with around 2 years of experience, mainly working with Node.js, Express.js, NestJS, React.js, Next.js, MongoDB, TypeScript, and REST APIs, along with hands-on experience in LLM integrations and AI agent workflows (MCP, tool calling, and RAG). I focus on building scalable backend architectures and full-stack production systems.\n\nI'm based in Indore, open to relocate, and an immediate joiner. I would be glad to discuss the opportunity further.\n\nI've attached my updated resume for your review.\n\nLinkedIn: https://www.linkedin.com/in/pratik-patidar\nPortfolio: https://pratik-portfolio-nine-orcin.vercel.app\n\nThanks & Regards,\nPratik Patidar\npratikpatidar7990@gmail.com\n+91 82696 47990"*
+
+---
+
+## 9. Permanence
 * Any session or agent working in this repo must adhere to these rules without exception.
 * Never rush. Accuracy, fail-closed safety, and genuine candidate protection always supersede speed.
