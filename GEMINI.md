@@ -7,7 +7,7 @@
 
 ## 1. Candidate Profile & Target Roles
 * **Candidate:** Pratik Patidar (Indore, Madhya Pradesh)
-* **Candidate Status:** Immediate Joiner | Open to Relocate | 0–15 Days Notice
+* **Candidate Status:** Immediate Joiner | Open to Relocate | 0 Days Notice (Immediate Joiner; if dropdown lacks 0/Immediate, select minimal option)
 * **Experience Tier:** 0–2 YOE (Fresher, Associate, Junior, SDE-1)
 * **Core Tech Stack:** React.js, Next.js, TypeScript, JavaScript, Node.js, Express, Tailwind CSS, Redux, Frontend-heavy Full Stack.
 * **Location Priority:** Pan-India (All India / Any Location in India / Remote, Indore top priority for local match).
