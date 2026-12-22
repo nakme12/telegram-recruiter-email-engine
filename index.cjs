@@ -9,6 +9,8 @@ const fs = require('fs');
 const path = require('path');
 const { CHANNELS, DEFAULT_LOOKBACK_DAYS, OUTPUT_DIR, OUTPUT_JSON } = require('./config.cjs');
 const { scrapeChannel } = require('./lib/telegram_scraper.cjs');
+const { getTelegramPageWs, scrapeChannelCDP } = require('./lib/cdp_scraper.cjs');
+const { getMtprotoClient, scrapeChannelMTProto } = require('./lib/mtproto_scraper.cjs');
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -43,10 +45,19 @@ async function main() {
   const allJobs = [];
   const seenKeys = new Set();
 
+  const useMtproto = Boolean(args.mtproto);
+  const useCdp = !useMtproto && Boolean(args.cdp);
+  const mtprotoClient = useMtproto ? await getMtprotoClient() : null;
+  const cdpSession = useCdp ? await getTelegramPageWs() : null;
+
   for (let i = 0; i < CHANNELS.length; i++) {
     const ch = CHANNELS[i];
     process.stdout.write(`[${i + 1}/${CHANNELS.length}] Scraping @${ch.padEnd(24)} `);
-    const jobs = await scrapeChannel(ch, cutoffMs);
+    const jobs = useMtproto
+      ? await scrapeChannelMTProto(ch, cutoffMs, mtprotoClient)
+      : useCdp
+        ? await scrapeChannelCDP(ch, cutoffMs, cdpSession)
+        : await scrapeChannel(ch, cutoffMs);
     let newInChannel = 0;
 
     for (const j of jobs) {
@@ -60,6 +71,13 @@ async function main() {
     console.log(`-> Found ${newInChannel} unique contacts`);
   }
 
+  if (cdpSession) {
+    cdpSession.ws.close();
+  }
+  if (mtprotoClient) {
+    await mtprotoClient.disconnect();
+  }
+
   // Ensure output directory exists
   if (!fs.existsSync(OUTPUT_DIR)) {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -71,8 +89,8 @@ async function main() {
   const reachOut35 = emails.filter(j => j.category === 'REACH_OUT_3_TO_5_YOE');
   const indoreEmails = emails.filter(j => j.isIndore);
 
-  // Write JSON
-  fs.writeFileSync(OUTPUT_JSON, JSON.stringify(allJobs, null, 2), 'utf8');
+  // Write JSON (strictly 0-2 YOE direct email leads only)
+  fs.writeFileSync(OUTPUT_JSON, JSON.stringify(eligible02, null, 2), 'utf8');
 
   console.log('\n================================================================================');
   console.log(`🎯 TELEGRAM HARVEST SUMMARY`);

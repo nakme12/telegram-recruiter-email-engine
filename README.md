@@ -1,24 +1,28 @@
 # 📡 Telegram Recruiter Email Engine
 
-High-precision, standalone recruiter email & tech job harvester for Telegram public hiring channels.
+High-precision, standalone recruiter email & tech job harvester for Telegram hiring channels.
 
-## 🚀 Key Features
-1. **Multi-Job Digest Splitting:** Splits aggregated digest posts containing 10–14 numbered jobs (`1️⃣`, `2️⃣`, `3️⃣` or divider lines) into discrete, individually evaluated job items.
-2. **Deterministic 3-Flow Experience Guard (Rule 23):**
-   - **Range Flow:** Normalizes Unicode dashes (`–`, `—`, `-`) so broad entry ranges like `0–2`, `1–3`, and `2–4` are accurately approved, while `3–5`+ are rejected.
-   - **Plus Flow:** Correctly evaluates `1+`, `2+` (approved) vs `3+`, `4+`, `5+` (rejected).
-   - **Single Number:** Allows <= 2 years; disallows >= 3 years.
-3. **Multi-Page Backward Pagination:** Automatically scans `/s/channel?before=...` to ensure full 7-day lookback coverage without missing older posts.
-4. **Local Indore IT Priority Flag:** Whitelists and highlights tech companies in Indore (*Crestwin, Intellicus, BestPeers, YASH, InfoBeans, etc.*).
-5. **Zero-Drop Categorization:** Categorizes into `ELIGIBLE_0_TO_2_YOE`, `REACH_OUT_3_TO_5_YOE`, `SENIOR_6_PLUS_YOE`, and `NON_DEV_OR_IRRELEVANT`.
+> **Scope:** This repo **only harvests, filters, and exports** leads to `output/telegram_recruiter_leads.json`. It does **not** send emails.
+
+## 🔄 How It Works (Pipeline)
+1. **`index.cjs`** — CLI entrypoint; sets lookback cutoff (`--days`, default `3`), iterates `CHANNELS` in `config.cjs`, deduplicates by `email` / `applyLink`, and writes `output/telegram_recruiter_leads.json`.
+2. **`lib/telegram_scraper.cjs`** — Fetches `https://t.me/s/<channel>` with backward pagination (`?before=...`) up to the lookback cutoff.
+   - *Note for Agents:* Channels without a public `t.me/s/` preview (e.g. `@merntech`) return `0` via HTTP; use Brave CDP (`http://127.0.0.1:9222` on `web.telegram.org`) for logged-in-only channels.
+3. **`lib/digest_splitter.cjs`** — Splits multi-job digest posts (`1️⃣`, `2️⃣`, dividers) into individual job blocks.
+4. **`lib/block_parser.cjs`** — Extracts `email`, `applyLink`, `company`, `role`, `experience`, `location`, and `isIndore`.
+5. **`lib/experience_guard.cjs`** — Evaluates YOE & tech stack against `AGENTS.md` / `GEMINI.md` rules and categorizes into:
+   - `ELIGIBLE_0_TO_2_YOE`
+   - `REACH_OUT_3_TO_5_YOE`
+   - `SENIOR_6_PLUS_YOE`
+   - `NON_DEV_OR_IRRELEVANT`
 
 ## 📦 Usage
 ```bash
-# Run harvest for the past 7 days (default)
+# Run harvest for past 3 days (default)
 node index.cjs
 
-# Run harvest for past 3 days
-node index.cjs --days 3
+# Run harvest for past 7 days
+node index.cjs --days 7
 
 # Run unit tests
 npm test

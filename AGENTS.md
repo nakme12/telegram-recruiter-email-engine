@@ -58,3 +58,9 @@
 ## 7. Permanence
 * Any session or agent working in this repo must adhere to these rules without exception.
 * Never rush. Accuracy, fail-closed safety, and genuine candidate protection always supersede speed.
+
+---
+
+## 8. Browser CDP Connection Check (Mandatory Before Telegram Scraping)
+* Before running or debugging Telegram scraping, **ALWAYS** check if the browser CDP endpoint is live on `http://127.0.0.1:9222/json/version` without waiting to be asked.
+* If CDP is live, logged-in-only channels (and `--cdp` mode in `index.cjs`) can be scraped via `web.telegram.org` on `127.0.0.1:9222`. If CDP is down, inform the user immediately to launch/enable Brave/Chrome with `--remote-debugging-port=9222`.

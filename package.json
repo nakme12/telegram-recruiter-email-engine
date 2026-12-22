@@ -16,5 +16,8 @@
     "mcp-engine"
   ],
   "author": "Pratik Patidar",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "telegram": "^2.26.22"
+  }
 }
