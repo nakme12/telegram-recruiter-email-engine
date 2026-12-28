@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: '30 3 * * *' # Daily at 9:00 AM IST
   workflow_dispatch:
+    inputs:
+      days:
+        description: 'Lookback window in days (default 3)'
+        required: false
+        default: '3'
+        type: string
 
 permissions:
   contents: write
@@ -24,12 +30,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run MTProto Scraper (Last 3 Days)
+      - name: Run MTProto Scraper
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
-        run: node index.cjs --mtproto --days 3
+          LOOKBACK_DAYS: ${{ inputs.days || '3' }}
+        run: node index.cjs --mtproto --days "$LOOKBACK_DAYS"
 
       - name: Commit & Push Updated Leads
         run: |
