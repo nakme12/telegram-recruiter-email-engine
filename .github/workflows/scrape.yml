@@ -2,8 +2,9 @@ name: Telegram Recruiter Email Scraper
 
 on:
   schedule:
-    - cron: '31 3 * * *'  # Daily at 9:01 AM IST (off-peak minute near 9 AM)
-    - cron: '31 15 * * *' # Daily at 9:01 PM IST (off-peak minute near 9 PM)
+    - cron: '31 0 * * *'  # Daily at 6:01 AM IST (00:31 UTC, off-peak)
+    - cron: '31 9 * * *'  # Daily at 3:01 PM IST (09:31 UTC, off-peak)
+    - cron: '31 15 * * *' # Daily at 9:01 PM IST (15:31 UTC, off-peak)
   workflow_dispatch:
     inputs:
       days:
