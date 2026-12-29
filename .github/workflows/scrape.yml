@@ -2,8 +2,8 @@ name: Telegram Recruiter Email Scraper
 
 on:
   schedule:
-    - cron: '17 3 * * *' # Daily at 8:47 AM IST (off-peak minute to avoid GH cron drops)
-    - cron: '43 5 * * *' # Backup daily at 11:13 AM IST (catches missed early run)
+    - cron: '31 3 * * *'  # Daily at 9:01 AM IST (off-peak minute near 9 AM)
+    - cron: '31 15 * * *' # Daily at 9:01 PM IST (off-peak minute near 9 PM)
   workflow_dispatch:
     inputs:
       days:
