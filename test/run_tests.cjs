@@ -112,5 +112,32 @@ const pythonBlock = `9️⃣ Python Developer
 const parsedPython = parseBlock(pythonBlock, 'ch', null, 'url');
 assert('Python Developer is disqualified to NON_DEV_OR_IRRELEVANT', parsedPython.category === 'NON_DEV_OR_IRRELEVANT');
 
+// 5. Regression Tests (Work Mode, Pipe Separator, 10 Emoji, SDE III)
+const pipeWorkModeBlock = `1️⃣1️⃣ Node.js Full Stack Developer | Forward Air
+📍 Location: Mysuru
+💼 Experience: 2+ Years
+🏢 Work Mode: On-site
+📩 Email: gjesudass@forwardair.com`;
+const parsedPipe = parseBlock(pipeWorkModeBlock, 'merntech', '2026-12-30T07:12:23.000Z', 'https://t.me/merntech/1563');
+assert('Pipe separator extracts company Forward Air (not Work Mode)', parsedPipe.company === 'Forward Air');
+assert('Pipe separator extracts clean role Node.js Full Stack Developer', parsedPipe.role === 'Node.js Full Stack Developer');
+
+const emoji10Block = `🔟 MERN Stack Developer – Shivsys
+📍 Location: Gurgaon
+💼 Experience: 2–4 Years
+🏢 Work Mode: On-site
+📩 Email: dheeraj.gupta@shivsys.com`;
+const parsedEmoji10 = parseBlock(emoji10Block, 'merntech', '2026-12-28T08:37:45.000Z', 'https://t.me/merntech/1554');
+assert('10 emoji prefix extracts MERN Stack Developer role', parsedEmoji10.role === 'MERN Stack Developer');
+assert('10 emoji prefix extracts Shivsys company', parsedEmoji10.company === 'Shivsys');
+
+const sde3Block = `1️⃣ SDE III – Fullstack Engineer (MERN)
+🏢 Company: DigitalTwin
+📍 Remote
+💼 Experience: 5–9 Years
+📧 Email: jobs@digitaltwin.com`;
+const parsedSde3 = parseBlock(sde3Block, 'merntech', '2026-12-29T10:00:00.000Z', 'url');
+assert('SDE III is disqualified to SENIOR_6_PLUS_YOE', parsedSde3.category === 'SENIOR_6_PLUS_YOE');
+
 console.log(`\n=== RESULTS: ${passed} PASSED, ${failed} FAILED ===`);
 if (failed > 0) process.exit(1);
