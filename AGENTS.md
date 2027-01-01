@@ -64,3 +64,9 @@
 ## 8. Browser CDP Connection Check (Mandatory Before Telegram Scraping)
 * Before running or debugging Telegram scraping, **ALWAYS** check if the browser CDP endpoint is live on `http://127.0.0.1:9222/json/version` without waiting to be asked.
 * If CDP is live, logged-in-only channels (and `--cdp` mode in `index.cjs`) can be scraped via `web.telegram.org` on `127.0.0.1:9222`. If CDP is down, inform the user immediately to launch/enable Brave/Chrome with `--remote-debugging-port=9222`.
+
+
+---
+
+## 9. Persistent Repo Agent (Workspace Skill in `.agents/skills/`)
+* `telegram-agent` (`.agents/skills/telegram-agent/SKILL.md`) - Harvests fresh 0-2 YOE recruiter leads via MTProto (`node index.cjs --mtproto --days 3`, zero Chrome usage) and syncs output to `C:\firefox\recruiter-email-engine\output\` for `intake-verify-agent` -> `dispatch-agent`.
